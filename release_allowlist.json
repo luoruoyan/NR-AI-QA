@@ -83,8 +83,8 @@
     },
     {
       "path": "docs/v2_4_3_preview.md",
-      "sha256": "a679b183cb664f2a2e90bd339f3441ce141cc2cc73639f2b3be8ef0cf970229a",
-      "size_bytes": 1362
+      "sha256": "240a62f7976971625b3ecea5d8111cd0ba8d343af935000198efb7952e584f7b",
+      "size_bytes": 1275
     },
     {
       "path": "docs/v2_4_3_public_release_policy.md",
