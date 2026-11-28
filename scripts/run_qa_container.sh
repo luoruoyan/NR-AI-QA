@@ -19,6 +19,9 @@ printf 'Log: %s\n' "$log"
     if (( $# == 0 )); then set -- -m pytest -q -p no:cacheprovider tests/ldpc; fi
     printf 'Python arguments:'; printf ' %q' "$@"; printf '\n'
     docker_options=()
+    if [[ "${NRQA_TRACE_NATIVE_LIBS:-}" == 1 ]]; then
+        docker_options+=(--env LD_DEBUG=libs,files --env NRQA_TRACE_NATIVE_LIBS=1)
+    fi
     if [[ -n "${NRQA_CONTAINER_CIDFILE:-}" ]]; then
         docker_options+=(--cidfile "$NRQA_CONTAINER_CIDFILE")
     fi
@@ -45,6 +48,12 @@ printf 'Log: %s\n' "$log"
         [[ "$links" == *"libcuphy.so => /opt/nvidia/cuBB/build-pyaerial-x86/"* &&
            "$links" == *"libcuphy_ldpc.so => /opt/nvidia/cuBB/build-pyaerial-x86/"* &&
            "$links" != *"=> not found"* ]]
-        exec "$python" -B "$@"
+        if [[ "${NRQA_TRACE_NATIVE_LIBS:-}" == 1 ]]; then
+            # Keep the workload as a distinct child PID so its loader trace is
+            # separable from the shell and preflight processes.
+            "$python" -B "$@"
+        else
+            exec "$python" -B "$@"
+        fi
     ' nrqa "$@"
 } 2>&1 | tee "$log"

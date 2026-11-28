@@ -1,0 +1,163 @@
+model_version: 2.1.0
+title: Requirement-driven PUSCH coverage model
+scope:
+  sdk_commit: 4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c
+  image: nvcr.io/nvidia/aerial/aerial-cuda-accelerated-ran:26-2-cubb
+  image_digest: sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24
+  gpu: NVIDIA H20
+  compute_capability: '9.0'
+  fixed_profile: {ue: 1, layers: 1, mapping_type: A, symbols: 12, channel: awgn, rv: 0}
+requirements:
+  - requirement_id: NR-PUSCH-MCS-TBS
+    category: 3GPP_REQUIREMENT
+    specification: TS 38.214
+    version: V17.13.0
+    clause: '§6.1.4.1–2, Table 5.1.3.1-1, §5.1.3.2'
+    preconditions: [MCS Table 1, one layer, 12 symbols, no higher-layer overhead]
+    coverage_type: RULE
+    targets:
+      - {id: RULE-TBS-SMALL, condition: {branch: SMALL_TBS}}
+      - {id: RULE-TBS-LARGE-LOW-RATE, condition: {branch: LARGE_LOW_RATE}}
+      - {id: RULE-TBS-LARGE-NORMAL, condition: {branch: LARGE_NORMAL_QUANTIZATION}}
+      - {id: RULE-TBS-LARGE-HIGH-INFO, condition: {branch: LARGE_HIGH_INFORMATION}}
+      - {id: RULE-TBS-QUANTIZATION, condition: {rule: quantized_large_info}}
+      - {id: RULE-NINFO-3824-BELOW, condition: {boundary: N_INFO_3824_BELOW}}
+      - {id: RULE-NINFO-3824-ABOVE, condition: {boundary: N_INFO_3824_ABOVE}}
+    applicable_domain: {mcs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], num_prbs: [1, 273]}
+    required_oracle_checks: [independent_tbs, sdk_mcs_rate_tbs_agreement, payload_crc]
+    evidence_policy_id: GPU_RULE_ORACLE
+    priority: 5
+  - requirement_id: NR-PUSCH-MCS-TBS
+    category: 3GPP_REQUIREMENT
+    specification: TS 38.214
+    version: V17.13.0
+    clause: 'Table 5.1.3.1-1'
+    preconditions: [MCS Table 1, controlled QPSK subset]
+    coverage_type: PARAMETER
+    targets: [{id: MCS-VALUES, condition: {parameter: mcs, values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}}]
+    applicable_domain: {mcs: [0, 9]}
+    required_oracle_checks: [sdk_mcs_rate_tbs_agreement]
+    evidence_policy_id: GPU_PARAMETER
+    priority: 4
+  - requirement_id: NR-PUSCH-MAPPING
+    category: 3GPP_REQUIREMENT
+    specification: TS 38.211
+    version: V17.10.0
+    clause: '§6.3.1.1–6, §6.4.1.1.1–3'
+    preconditions: [single layer, mapping type A, fixed DMRS, normal CP]
+    coverage_type: PARAMETER
+    targets:
+      - {id: PRB-PARTITIONS, condition: {parameter: num_prbs, values: [1, 8, 32, 100, 273]}}
+      - {id: DMRS-SCRAMBLING-ID, condition: {parameter: dmrs_config.scrambling_id, values: [41, 42]}}
+      - {id: RX-ANTENNAS, condition: {parameter: num_rx_ant, values: [1, 2]}}
+    applicable_domain: {num_prbs: [1, 273], dmrs_ids: [41, 42], rx_antennas: [1, 2]}
+    required_oracle_checks: [resource_geometry, payload_crc]
+    evidence_policy_id: GPU_PARAMETER
+    priority: 4
+  - requirement_id: NR-PUSCH-ULSCH
+    category: 3GPP_REQUIREMENT
+    specification: TS 38.212
+    version: V17.13.0
+    clause: '§6.2.1–7'
+    preconditions: [one TB, no UCI, RV0, one layer]
+    coverage_type: RULE
+    targets:
+      - {id: ULSCH-TB-RECOVERY, condition: {check: payload_crc, tbs_values: varied}}
+    applicable_domain: {mcs: [0, 9], num_prbs: [1, 273], rv: 0}
+    required_oracle_checks: [payload_bit_comparison, tb_crc, output_shape]
+    evidence_policy_id: GPU_GOLDEN
+    priority: 5
+  - requirement_id: SDK-PUSCH-IO
+    category: SDK_INTERFACE_CONTRACT
+    specification: NVIDIA pyAerial
+    version: 26-2
+    clause: 'PuschRxPipelineFactory and SeparablePuschRxPipelineFactory'
+    preconditions: [same input IQ and receiver configuration]
+    coverage_type: RULE
+    targets:
+      - {id: IO-INPUT-CONTRACT, condition: {test_types: [golden, iq_contract, config_contract]},
+         required_oracle_checks: [input_contract, output_shape, payload_crc]}
+      - {id: IO-FUSED-SEPARABLE, condition: {test_type: consistency},
+         required_oracle_checks: [output_shape, payload_crc, receiver_consistency]}
+    applicable_domain: {iq_dtype: complex64, iq_shape: [3276, 14, 1], rx_antennas: [1, 2]}
+    required_oracle_checks: [input_contract, output_shape, payload_crc, receiver_consistency]
+    evidence_policy_id: GPU_OR_HOST_CONTRACT
+    priority: 4
+  - requirement_id: MODEL-PUSCH-AWGN
+    category: TEST_ASSUMPTION
+    specification: NR-AI-QA measured data-RE SNR model
+    version: '2.1'
+    clause: 'seeded AWGN sampling and Wilson interval'
+    preconditions: [unity gain per branch, fixed normalization and seed]
+    coverage_type: RULE
+    targets: [{id: AWGN-SNR-REGIONS, condition: {regions: [LOW, TRANSITION, HIGH]}}]
+    applicable_domain: {channel: awgn, snr_db: [-11.0, -7.0, -3.0]}
+    required_oracle_checks: [samples, bler, wilson_ci, seed, snr_definition]
+    evidence_policy_id: STATISTICAL
+    priority: 3
+  - requirement_id: MODEL-PUSCH-FAULTS
+    category: TEST_ASSUMPTION
+    specification: NR-AI-QA controlled receiver perturbations
+    version: '2.1'
+    clause: paired clean/injected receiver observations
+    preconditions: [identical input IQ, one declared receiver-side change]
+    coverage_type: FAULT_DETECTION
+    targets:
+      - {id: F01-DMRS-MISMATCH, condition: {test_type: dmrs_fault}}
+      - {id: F02-NOISE-VARIANCE-BIAS, condition: {test_type: noise_fault}}
+    applicable_domain: {samples: 8, channel: awgn}
+    required_oracle_checks: [injection_succeeded, clean_control, observed_difference, detector]
+    evidence_policy_id: DETECTION
+    priority: 4
+  - requirement_id: SDK-PUSCH-IO
+    category: SDK_INTERFACE_CONTRACT
+    specification: NVIDIA pyAerial
+    version: 26-2
+    clause: pre-GPU PuschCase and IQ contract checks
+    preconditions: [invalid input deliberately supplied to QA contract validator]
+    coverage_type: FAULT_DETECTION
+    targets:
+      - {id: F03-INVALID-TBS, condition: {test_type: config_contract}}
+      - {id: F04-INVALID-IQ-SHAPE, condition: {test_type: iq_contract}}
+    applicable_domain: {gpu_execution: false}
+    required_oracle_checks: [rejected_before_gpu, configuration_error]
+    evidence_policy_id: HOST_CONTRACT
+    priority: 4
+  - requirement_id: NR-PUSCH-MCS-TBS
+    category: TEST_ASSUMPTION
+    specification: NR-AI-QA covering array criterion
+    version: '2.1'
+    clause: declared 4-factor 2-way test domain
+    preconditions: [each row independently passes PuschCase and profile validation]
+    coverage_type: PAIRWISE
+    targets: [{id: PUSCH-PAIRWISE-2WAY, condition: {factors: [mcs, num_prbs, dmrs_id, num_rx_ant]}}]
+    applicable_domain: {mcs: [0, 2, 4, 9], num_prbs: [1, 8, 32, 100, 273], dmrs_ids: [41, 42], rx_antennas: [1, 2]}
+    required_oracle_checks: [static_case_valid, gpu_payload_crc, sdk_tbs_agreement]
+    evidence_policy_id: GPU_COMBINATION
+    priority: 4
+  - requirement_id: NR-PUSCH-MCS-TBS
+    category: TEST_ASSUMPTION
+    specification: NR-AI-QA risk-focused subdomain criterion
+    version: '2.1'
+    clause: declared MCS/PRB/DMRS 3-way subset
+    preconditions: [each row independently passes PuschCase and profile validation]
+    coverage_type: THREE_WAY
+    targets: [{id: PUSCH-THREEWAY-SUBDOMAIN, condition: {factors: [mcs, num_prbs, dmrs_id]}}]
+    applicable_domain: {mcs: [0, 4, 9], num_prbs: [8, 32, 273], dmrs_ids: [41, 42]}
+    required_oracle_checks: [static_case_valid, gpu_payload_crc, sdk_tbs_agreement]
+    evidence_policy_id: GPU_COMBINATION
+    priority: 3
+  - requirement_id: MODEL-PUSCH-TDL
+    category: TEST_ASSUMPTION
+    specification: TR 38.901
+    version: V17.1.0
+    clause: '§7.7.2–3'
+    preconditions: [TDL channel calibration and delay profile validation]
+    coverage_type: RULE
+    targets: [{id: TDL-PENDING, condition: {channel: tdl}}]
+    applicable_domain: {channel: [tdl, cdl]}
+    required_oracle_checks: []
+    evidence_policy_id: NONE
+    priority: 1
+    status: PENDING_SPEC_REVIEW
+    pending_reason: Existing project marks TDL pending; V2.1 explicitly does not generate TDL/CDL GPU cases.

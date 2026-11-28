@@ -1,0 +1,1 @@
+{"change_id":"V24-BG-SYNTHETIC","source":"SYNTHETIC_CHANGE_SCENARIO","changed_paths":["src/nr_ai_qa/qa/oracle.py"],"change_categories":["PHY_COMPONENT_CHANGE"],"scenario":"bg","reason":"impact exercise, no SDK modification or repair"}

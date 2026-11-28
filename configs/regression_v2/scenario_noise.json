@@ -1,0 +1,1 @@
+{"change_id":"V24-NOISE-SYNTHETIC","source":"SYNTHETIC_CHANGE_SCENARIO","changed_paths":["src/nr_ai_qa/adapters/pusch_adapter.py"],"change_categories":["CONFIG_CHANGE"],"scenario":"noise","reason":"impact exercise, not an actual change"}

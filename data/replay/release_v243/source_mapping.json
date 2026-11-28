@@ -1,0 +1,82 @@
+{
+  "coverage": {
+    "path": "reports/coverage_v2/v22-20261127/coverage_snapshot_after.json",
+    "sha256": "9bbebaebcedcf4489be896cc00e35e34fcdbaf10ae7e1fc24fb45574916860ee",
+    "state": "RECORDED"
+  },
+  "v22": {
+    "path": "reports/coverage_v2/v22-20261127/workflow_summary.json",
+    "sha256": "19cf5da781e9f6f571025c6a7a0c4c7bcb2e4c1aa0efbd2a32fb1900561c6477",
+    "state": "RECORDED"
+  },
+  "v23": {
+    "path": "reports/investigation/v23-20261127/workflow_summary.json",
+    "sha256": "4b3040a9980c6548c997ffc29e181d6173d07e47fa1b2c34b55a71321e22f7db",
+    "state": "RECORDED"
+  },
+  "v23_call1": {
+    "path": "reports/investigation/v23-20261127/ai_live_attempt_01.json",
+    "sha256": "606144550c0b98b8f6fc89e421a445017e241836fdd6d2b6a0dcc727720a3851",
+    "state": "RECORDED"
+  },
+  "v23_call2": {
+    "path": "reports/investigation/v23-20261127/ai_live_attempt_02.json",
+    "sha256": "9e3a5b1b46ea32796b28d662804b3b72987227d41b9bc5da1b8517af4626c682",
+    "state": "RECORDED"
+  },
+  "v241_live": {
+    "path": "reports/regression_v2/v241-live-20261128-r1/ai_response.json",
+    "sha256": "27a16e25c72414e1a165a10decab664ed8255b3631207eeceb8ef03251c95712",
+    "state": "RECORDED"
+  },
+  "v242": {
+    "path": "reports/regression_v2/v242-acceptance-20261128/workflow_summary.json",
+    "sha256": "ac8cf4e1dc9eda37562518459a909ef67d684fc2272800248bc80069ddb5f184",
+    "state": "RECORDED"
+  },
+  "v242_noise": {
+    "path": "reports/regression_v2/v242-noise-20261128/workflow_summary.json",
+    "sha256": "1157be5b471217111c7845fa20ba0c2e64e99d62a7d50a43cff8936b5e8560b6",
+    "state": "RECORDED"
+  },
+  "v242_bg": {
+    "path": "reports/regression_v2/v242-bg-20261128/workflow_summary.json",
+    "sha256": "25d2814c68b02cbc8db1a8a58c04ca405d23d20203bab2a3c3fac8355fc35026",
+    "state": "RECORDED"
+  },
+  "v242_harness": {
+    "path": "reports/regression_v2/v242-harness-20261128/workflow_summary.json",
+    "sha256": "27d0a14dddcc18a89ed5eec399eff987bfb25a0edfb0e0ad9c2ffbaead5f7a20",
+    "state": "RECORDED"
+  },
+  "adaptive": {
+    "path": "reports/regression_v2/v242-noise-20261128/adaptive_rounds.json",
+    "sha256": "a6f9cf7e7b42bcfc504eae3ea9757a385800c9271c1f06937e0fa4ef03c6a669",
+    "state": "RECORDED"
+  },
+  "cases": {
+    "path": "reports/regression_v2/v242-acceptance-20261128/case_execution_results.json",
+    "sha256": "abd6d1e5b5e3e684db7135a6e8d68224dffb2b0fd142eecf8a0b86c582470211",
+    "state": "RECORDED"
+  },
+  "baseline_a": {
+    "path": "reports/regression_v2/v243-final-b3/baseline_qualification.json",
+    "sha256": "1a13460a9a9b1f43ac3dbaf6a48e0e63fdb076a467e6ef3efce10d215742c16d",
+    "state": "RECORDED"
+  },
+  "baseline_b": {
+    "path": "reports/regression_v2/v243-final-b4/baseline_qualification.json",
+    "sha256": "00b2adb334ce6c99f911796c3ceff3e251284ea6788f941720f91a711197d533",
+    "state": "RECORDED"
+  },
+  "comparison": {
+    "path": "reports/regression_v2/v243-release-comparison.json",
+    "sha256": "8c3736bc53cc2e5848e7db49c029cf9e7d2e6e210143c920e9cdc6a7f4e08437",
+    "state": "RECORDED"
+  },
+  "current_comparison": {
+    "path": "reports/regression_v2/v243-current-comparison.json",
+    "sha256": "8c3736bc53cc2e5848e7db49c029cf9e7d2e6e210143c920e9cdc6a7f4e08437",
+    "state": "RECORDED"
+  }
+}

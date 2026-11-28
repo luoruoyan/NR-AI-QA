@@ -1,0 +1,50 @@
+{
+  "status": "DASHBOARD_VALIDATED",
+  "server_source": "clean /tmp public copy",
+  "http_health": "ok",
+  "browser": "Chromium headless",
+  "tabs": [
+    {
+      "tab": "Overview",
+      "exceptions": 0
+    },
+    {
+      "tab": "Coverage",
+      "exceptions": 0
+    },
+    {
+      "tab": "AI workflow",
+      "exceptions": 0
+    },
+    {
+      "tab": "Investigation",
+      "exceptions": 0
+    },
+    {
+      "tab": "Regression",
+      "exceptions": 0
+    },
+    {
+      "tab": "Quality gates",
+      "exceptions": 0
+    },
+    {
+      "tab": "Test explorer",
+      "exceptions": 0
+    },
+    {
+      "tab": "Reproducibility",
+      "exceptions": 0
+    }
+  ],
+  "filter_labels": [
+    "Stage",
+    "Run",
+    "Scenario",
+    "Case status",
+    "Model source",
+    "Execution source"
+  ],
+  "replay_snapshot_sha256": "ae8a2382bce30d3d5cfff96d2260dac9aae4a8738e48fe13978519ca151cc94d",
+  "no_gpu_or_llm": "No GPU or LLM invoked in replay; process environment contained no credentials"
+}

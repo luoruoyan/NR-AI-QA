@@ -121,6 +121,24 @@ def generate_test_cases(request, registry, client):
 
 def mock_response(purpose, family, context):
     """Locally authored examples used only when the caller explicitly selects mock."""
+    if purpose == 'triage' and context.get('task') == 'REGRESSION_SELECTION':
+        mandatory=context['mandatory'];optional=[x for x in context['approved_cases'] if x not in mandatory]
+        return {'change_id':context['change_id'],'recommended_case_ids':mandatory+list(reversed(optional)),
+                'rationale':[],'additional_risks':['Mock suggestion; no model call occurred.']}
+    if purpose == 'triage' and context.get('task') == 'DIAGNOSTIC_INVESTIGATION':
+        e=context['experiments'][0]
+        return {'recommendations':[{'anomaly_id':e['anomaly_id'],'hypothesis_ids':e['hypothesis_ids'],
+            'evidence_ids':context['allowed_evidence_ids'][:1], 'experiment_id':e['experiment_id'],
+            'action_type':e['action'],'expected_discriminator':'Compare same-IQ clean and biased LLRs against repeated-clean variation.',
+            'required_oracle_ids':e['required_oracle_ids']}], 'explanation':'Mock diagnostic selection.'}
+    if purpose == 'coverage' and context.get('task') == 'COVERAGE_GUIDED_TEST_SELECTION':
+        return {'model_sha256': context['model_sha256'], 'selected_candidates': [
+            {'candidate_id': c['candidate_id'], 'target_obligation_ids': c['target_obligation_ids'],
+             'requirement_ids': c['requirement_ids'], 'priority': 'HIGH',
+             'reason': 'Declared coverage gap with deterministic oracle',
+             'expected_investigation_value': c['purpose']}
+            for c in context['eligible_candidates'][:context['budget']['max_cases']]],
+            'proposed_followups': [], 'explanation': 'Mock candidate ordering.'}
     if purpose == "coverage":
         return {"advice": [
             {"topic_id": row["topic_id"], "requirement_ids": row["requirement_ids"],

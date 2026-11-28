@@ -1,0 +1,1 @@
+{"change_id":"V24-HARNESS-SYNTHETIC","source":"SYNTHETIC_CHANGE_SCENARIO","changed_paths":["src/nr_ai_qa/investigation/runner.py"],"change_categories":["HARNESS_CHANGE"],"scenario":"harness","reason":"impact exercise, not an actual change"}

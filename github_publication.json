@@ -1,0 +1,8 @@
+{
+  "status_at_preparation": "NOT_PUSHED",
+  "target_repository": "https://github.com/luoruoyan/NR-AI-QA",
+  "target_branch": "release/nr-ai-qa-v2.4.3",
+  "base_main_sha256_is_not_applicable": true,
+  "base_main_git_commit": "4202813953c53a0921a165da01daf1e4314144b0",
+  "note": "Post-push status must be checked against the remote; this file is not evidence of a push."
+}

@@ -10,6 +10,7 @@ from nr_ai_qa.dashboard.data import ROOT, load_snapshot, source_path
 
 PAGES = (
     "Overview", "Test Coverage & Risk", "AI Test Generation", "Defect Analysis", "Regression Results",
+    "V2 Release Evidence",
 )
 BLUE, TEAL, MUTED = "#245EEA", "#008675", "#4B5D75"
 COVERAGE_COLORS = {
@@ -427,6 +428,73 @@ def regressions(workflow):
         evidence(row["prior_evidence"])
 
 
+def release_evidence():
+    from nr_ai_qa.dashboard.release_snapshot import load
+    from nr_ai_qa.dashboard.public_filters import enrich_cases, filter_cases
+    title('V2 Release Evidence', 'Offline historical projection; not a new GPU run')
+    try:data=load()
+    except (OSError,ValueError):
+        st.error('DATA_MISSING · Release snapshot unavailable or invalid.');return
+    tabs=st.tabs(['Overview','Coverage','AI workflow','Investigation','Regression','Quality gates','Test explorer','Reproducibility'])
+    with tabs[0]:
+        st.write('V2.4.3 · NVIDIA H20 / CC 9.0 · Aerial 26-2')
+        st.warning('V2.4.2 historical acceptance: '+str(data['historical_v242']['conclusion']))
+        st.json(data['historical_v242'])
+        st.caption('Historical pytest, historical case executions and fresh baseline runs have separate denominators.')
+    with tabs[1]:
+        st.caption('Declared PUSCH domain only; not complete 5G NR conformance. TDL/CDL pending.')
+        data_table([{'Category':k,'Verified':v.get('verified_pass_count'),'Target':v.get('target_count')} for k,v in data['coverage']['categories'].items()])
+        st.json(data['coverage']['coverage_by_source'],expanded=False)
+        term=st.text_input('Find obligation ID',key='release_obligation')
+        matches=[{'Obligation ID':k,'Status':v} for k,v in data['coverage']['obligation_states'].items() if term.lower() in k.lower()]
+        if matches:data_table(matches)
+        else:st.info('DATA_MISSING · no matching obligation')
+    with tabs[2]:
+        st.caption('Historical Live calls are replayed evidence. No new API request is made.')
+        data_table(data['ai'])
+    with tabs[3]:
+        st.warning('BG-R067 · known component discrepancy; scheduled TB impact unresolved. Not a confirmed SDK defect.')
+        st.info('Controlled noise variance · LLR changes observed; BLER impact INCONCLUSIVE. V2.4.1 reused historical seeds; samples must not be merged as independent.')
+        for item in data['limitations']:st.write(item)
+    with tabs[4]:
+        options={r['run_id']:r for r in data['runs'] if r.get('run_id')}
+        if options:
+            chosen=st.selectbox('Scenario run',list(options),key='release_run')
+            st.json(options[chosen])
+            if options[chosen]['scenario']=='noise':st.json(data['adaptive'])
+            else:st.caption('Adaptive rounds for this run: see its own recorded stop reason above.')
+        else:st.warning('DATA_MISSING · No run evidence')
+    with tabs[5]:
+        st.write('Historical V2.4.2: PARTIAL · older baseline under final evaluator: COMPARABLE_WITH_REQUALIFICATION')
+        gate_runs={r['run_id']:r for r in data['runs'] if r.get('run_id')}
+        if gate_runs:
+            gate_run=st.selectbox('Quality gate run', list(gate_runs), key='release_gate_run')
+            st.json(gate_runs[gate_run].get('verdicts') or {'status':'DATA_MISSING'})
+        else:
+            st.info('DATA_MISSING · No run quality gate')
+        st.json(data['fresh_baseline'])
+        st.caption('A missing qualification is DATA_MISSING; it is never converted to PASS.')
+    with tabs[6]:
+        rows=enrich_cases(data)
+        if rows:
+            fields=[('Stage','stage'),('Run','source_run_id'),('Scenario','scenario'),
+                    ('Case status','status'),('Model source','model_source'),('Execution source','execution_source')]
+            choices={}
+            for label,field in fields:
+                values=sorted({str(row.get(field) or 'DATA_NOT_AVAILABLE') for row in rows})
+                choices[field]=st.selectbox(label,['All',*values],key='release_filter_'+field)
+            run_filter=choices.pop('source_run_id')
+            selected=filter_cases(rows,run_id=run_filter,**choices)
+            if selected:data_table(selected)
+            else:st.info('DATA_MISSING · No case matches these filters')
+            st.caption('Evidence IDs not present in the sanitized source are DATA_NOT_AVAILABLE; run IDs remain recorded.')
+        else:st.info('DATA_MISSING · no case evidence')
+    with tabs[7]:
+        st.code('PYTHONPATH=src python -m streamlit run src/nr_ai_qa/dashboard/app.py')
+        st.caption('Replay needs no GPU or API key. Full GPU setup requires the pinned official SDK and image.')
+        st.json(data['source_mapping'],expanded=False)
+
+
 def main():
     st.set_page_config(page_title="NR-AI-QA", layout="wide", initial_sidebar_state="expanded")
     st.html(STYLES)
@@ -462,8 +530,10 @@ def main():
         generation(snapshot, selected, mode)
     elif page == "Defect Analysis":
         defects(snapshot)
-    else:
+    elif page == "Regression Results":
         regressions(selected)
+    else:
+        release_evidence()
 
 
 if __name__ == "__main__":

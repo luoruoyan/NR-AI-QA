@@ -6,6 +6,13 @@ from nr_ai_qa.ai.llm_client import LlmError, clean_json, strict_response_schema
 from nr_ai_qa.ai.schemas import PuschGeneration
 from nr_ai_qa.ai.test_generator import generate_test_cases
 from nr_ai_qa.qa.coverage_registry import CoverageRegistry
+from pathlib import Path
+import yaml
+
+
+def _local_llm_config():
+    """Transport tests need public configuration, not historical GPU evidence."""
+    return yaml.safe_load((Path(__file__).resolve().parents[2] / "configs/ai_config.yaml").read_text())
 
 
 @pytest.mark.parametrize("raw", ['{"candidates": [', '{"x": 1, "x": 2}', '{"v": NaN}', '[1]'])
@@ -78,14 +85,16 @@ def test_live_transport_requests_strict_schema_and_records_safe_telemetry(monkey
     monkeypatch.setenv("LLM_API_KEY", "fake-unit-test-key")
     monkeypatch.setenv("LLM_MODEL", "test-model")
     monkeypatch.setenv("LLM_BASE_URL", "https://provider.example/v1")
-    registry = CoverageRegistry()
-    client = LlmClient("live", registry.config["llm"], registry.config["prompt_version"])
+    config = _local_llm_config()
+    client = LlmClient("live", config["llm"], config["prompt_version"])
     client._opener = FakeOpener()
     response = client.request("coverage", "ldpc", {"topics": []}, AdviceResponse)
     client.validated(True, response)
     assert client.calls[0]["request_id"] == "request-fixture-23"
     assert client.calls[0]["tokens"] == {"input": 30, "output": 8, "total": 38}
     assert client.calls[0]["structure_validation"] == "ACCEPTED"
+    assert len(client.calls[0]["request_sha256"]) == 64
+    assert len(client.calls[0]["response_sha256"]) == 64
     assert "fake-unit-test-key" not in json.dumps([client.calls, client.recording])
 
 
@@ -96,7 +105,7 @@ def test_live_token_budget_is_checked_before_network(monkeypatch):
     monkeypatch.setenv("LLM_API_KEY", "fake-unit-test-key")
     monkeypatch.setenv("LLM_MODEL", "test-model")
     monkeypatch.setenv("LLM_BASE_URL", "https://provider.example/v1")
-    settings = CoverageRegistry().config
+    settings = _local_llm_config()
     client = LlmClient("live", settings["llm"] | {"max_total_tokens": 1000}, settings["prompt_version"])
     client._opener = None
     with pytest.raises(LlmError, match="token budget"):
@@ -126,7 +135,7 @@ def test_bailian_flash_uses_nonthinking_strict_output(monkeypatch, host):
     monkeypatch.setenv("DASHSCOPE_API_KEY", "fake-unit-test-dashscope-key")
     monkeypatch.setenv("LLM_MODEL", "qwen3.8-flash")
     monkeypatch.setenv("LLM_BASE_URL", f"https://{host}/compatible-mode/v1")
-    config = CoverageRegistry().config
+    config = _local_llm_config()
     client = LlmClient("live", config["llm"], config["prompt_version"])
     client._opener = Stub()
     with pytest.raises(LlmError, match="End of provider contract test"):
@@ -141,7 +150,7 @@ def test_dashscope_key_is_scoped_to_the_official_compatible_endpoint(monkeypatch
     monkeypatch.setenv("DASHSCOPE_API_KEY", "fake-unit-test-dashscope-key")
     monkeypatch.setenv("LLM_MODEL", "qwen3.8-flash")
     monkeypatch.setenv("LLM_BASE_URL", "https://dashscope.aliyuncs.com.example.com/compatible-mode/v1")
-    config = CoverageRegistry().config
+    config = _local_llm_config()
     with pytest.raises(LiveUnavailable):
         LlmClient("live", config["llm"], config["prompt_version"])
 

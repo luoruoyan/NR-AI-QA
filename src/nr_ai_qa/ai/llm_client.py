@@ -240,6 +240,7 @@ class LlmClient:
         if self._bailian and self.model_id == "qwen3.8-flash":
             body["enable_thinking"] = False
         payload = json.dumps(body).encode()
+        event["request_sha256"] = sha256(payload).hexdigest()
         output_tokens = self.config.max_completion_tokens
         # Conservative wire-byte reservation plus framing. Charge provider usage when available.
         input_tokens = len(payload) + 256
@@ -265,6 +266,7 @@ class LlmClient:
                     raw = handle.read(MAX_BODY + 1)
                     if self._api_key.encode() in raw:
                         raise LlmError("Provider response reflected a credential")
+                    event["response_sha256"] = sha256(raw).hexdigest()
                     response = clean_json(raw)
                 event["attempts"].append({"attempt": attempt + 1, "status": "RESPONSE"})
                 break

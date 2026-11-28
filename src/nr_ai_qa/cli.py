@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -42,7 +43,11 @@ def main(argv=None) -> int:
     choices.add_argument("--json", type=Path, help="execute one structured JSON case")
     parser.add_argument("--suite", choices=("ldpc", "pusch"), default="ldpc")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--capture-passing-arrays", action="store_true", help="save raw arrays for qualified baseline evidence")
+    parser.add_argument("--runtime-inventory", action="store_true", help="record loaded module and native-library hashes")
     args = parser.parse_args(argv)
+    if args.capture_passing_arrays:
+        os.environ["NRQA_CAPTURE_PASS_ARRAYS"] = "1"
     try:
         if args.json:
             cases = [load_json_case(args.json)]
@@ -75,6 +80,12 @@ def main(argv=None) -> int:
             write_pusch_reports(out, records)
         else:
             write_reports(out, records)
+        if args.runtime_inventory:
+            from nr_ai_qa.regression_v2.runtime_inventory import collect_loaded_runtime
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "runtime_loaded.json").write_text(
+                json.dumps(collect_loaded_runtime(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
     print(f"Reports: {out}")
     if any(r.status in {"CONFIGURATION_ERROR", "UNSUPPORTED_CONFIGURATION", "UNSUPPORTED"} for r in records):
         return 2

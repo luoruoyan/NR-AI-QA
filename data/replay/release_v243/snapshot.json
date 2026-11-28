@@ -1,0 +1,717 @@
+{
+  "schema_version": 2,
+  "release_version": "2.4.3",
+  "kind": "SANITIZED_HISTORICAL_EVIDENCE",
+  "coverage": {
+    "categories": {
+      "FAULT_DETECTION": {
+        "target_count": 4,
+        "unsatisfied_obligation_ids": [],
+        "verified_fail_count": 0,
+        "verified_pass_count": 4
+      },
+      "PAIRWISE": {
+        "target_count": 60,
+        "unsatisfied_obligation_ids": [],
+        "verified_fail_count": 0,
+        "verified_pass_count": 60
+      },
+      "PARAMETER": {
+        "target_count": 19,
+        "unsatisfied_obligation_ids": [],
+        "verified_fail_count": 0,
+        "verified_pass_count": 19
+      },
+      "RULE": {
+        "target_count": 13,
+        "unsatisfied_obligation_ids": [],
+        "verified_fail_count": 0,
+        "verified_pass_count": 13
+      },
+      "THREE_WAY": {
+        "target_count": 18,
+        "unsatisfied_obligation_ids": [],
+        "verified_fail_count": 0,
+        "verified_pass_count": 18
+      }
+    },
+    "coverage_by_source": {
+      "FAULT_DETECTION": {
+        "3GPP_REQUIREMENT": {
+          "target_count": 0,
+          "verified_fail_count": 0,
+          "verified_pass_count": 0
+        },
+        "SDK_INTERFACE_CONTRACT": {
+          "target_count": 2,
+          "verified_fail_count": 0,
+          "verified_pass_count": 2
+        },
+        "TEST_ASSUMPTION": {
+          "target_count": 2,
+          "verified_fail_count": 0,
+          "verified_pass_count": 2
+        }
+      },
+      "PAIRWISE": {
+        "3GPP_REQUIREMENT": {
+          "target_count": 0,
+          "verified_fail_count": 0,
+          "verified_pass_count": 0
+        },
+        "SDK_INTERFACE_CONTRACT": {
+          "target_count": 0,
+          "verified_fail_count": 0,
+          "verified_pass_count": 0
+        },
+        "TEST_ASSUMPTION": {
+          "target_count": 60,
+          "verified_fail_count": 0,
+          "verified_pass_count": 60
+        }
+      },
+      "PARAMETER": {
+        "3GPP_REQUIREMENT": {
+          "target_count": 19,
+          "verified_fail_count": 0,
+          "verified_pass_count": 19
+        },
+        "SDK_INTERFACE_CONTRACT": {
+          "target_count": 0,
+          "verified_fail_count": 0,
+          "verified_pass_count": 0
+        },
+        "TEST_ASSUMPTION": {
+          "target_count": 0,
+          "verified_fail_count": 0,
+          "verified_pass_count": 0
+        }
+      },
+      "RULE": {
+        "3GPP_REQUIREMENT": {
+          "target_count": 8,
+          "verified_fail_count": 0,
+          "verified_pass_count": 8
+        },
+        "SDK_INTERFACE_CONTRACT": {
+          "target_count": 2,
+          "verified_fail_count": 0,
+          "verified_pass_count": 2
+        },
+        "TEST_ASSUMPTION": {
+          "target_count": 3,
+          "verified_fail_count": 0,
+          "verified_pass_count": 3
+        }
+      },
+      "THREE_WAY": {
+        "3GPP_REQUIREMENT": {
+          "target_count": 0,
+          "verified_fail_count": 0,
+          "verified_pass_count": 0
+        },
+        "SDK_INTERFACE_CONTRACT": {
+          "target_count": 0,
+          "verified_fail_count": 0,
+          "verified_pass_count": 0
+        },
+        "TEST_ASSUMPTION": {
+          "target_count": 18,
+          "verified_fail_count": 0,
+          "verified_pass_count": 18
+        }
+      }
+    },
+    "obligation_states": {
+      "AWGN-HIGH": "VERIFIED_PASS",
+      "AWGN-LOW": "VERIFIED_PASS",
+      "AWGN-TRANSITION": "VERIFIED_PASS",
+      "DMRS-SCRAMBLING-ID-41": "VERIFIED_PASS",
+      "DMRS-SCRAMBLING-ID-42": "VERIFIED_PASS",
+      "F01-DMRS-MISMATCH": "VERIFIED_PASS",
+      "F02-NOISE-VARIANCE-BIAS": "VERIFIED_PASS",
+      "F03-INVALID-TBS": "VERIFIED_PASS",
+      "F04-INVALID-IQ-SHAPE": "VERIFIED_PASS",
+      "IO-FUSED-SEPARABLE": "VERIFIED_PASS",
+      "IO-INPUT-CONTRACT": "VERIFIED_PASS",
+      "MCS-VALUES-0": "VERIFIED_PASS",
+      "MCS-VALUES-1": "VERIFIED_PASS",
+      "MCS-VALUES-2": "VERIFIED_PASS",
+      "MCS-VALUES-3": "VERIFIED_PASS",
+      "MCS-VALUES-4": "VERIFIED_PASS",
+      "MCS-VALUES-5": "VERIFIED_PASS",
+      "MCS-VALUES-6": "VERIFIED_PASS",
+      "MCS-VALUES-7": "VERIFIED_PASS",
+      "MCS-VALUES-8": "VERIFIED_PASS",
+      "MCS-VALUES-9": "VERIFIED_PASS",
+      "PAIR-dmrs_id-41__num_rx_ant-1": "VERIFIED_PASS",
+      "PAIR-dmrs_id-41__num_rx_ant-2": "VERIFIED_PASS",
+      "PAIR-dmrs_id-42__num_rx_ant-1": "VERIFIED_PASS",
+      "PAIR-dmrs_id-42__num_rx_ant-2": "VERIFIED_PASS",
+      "PAIR-mcs-0__dmrs_id-41": "VERIFIED_PASS",
+      "PAIR-mcs-0__dmrs_id-42": "VERIFIED_PASS",
+      "PAIR-mcs-0__num_prbs-1": "VERIFIED_PASS",
+      "PAIR-mcs-0__num_prbs-100": "VERIFIED_PASS",
+      "PAIR-mcs-0__num_prbs-273": "VERIFIED_PASS",
+      "PAIR-mcs-0__num_prbs-32": "VERIFIED_PASS",
+      "PAIR-mcs-0__num_prbs-8": "VERIFIED_PASS",
+      "PAIR-mcs-0__num_rx_ant-1": "VERIFIED_PASS",
+      "PAIR-mcs-0__num_rx_ant-2": "VERIFIED_PASS",
+      "PAIR-mcs-2__dmrs_id-41": "VERIFIED_PASS",
+      "PAIR-mcs-2__dmrs_id-42": "VERIFIED_PASS",
+      "PAIR-mcs-2__num_prbs-1": "VERIFIED_PASS",
+      "PAIR-mcs-2__num_prbs-100": "VERIFIED_PASS",
+      "PAIR-mcs-2__num_prbs-273": "VERIFIED_PASS",
+      "PAIR-mcs-2__num_prbs-32": "VERIFIED_PASS",
+      "PAIR-mcs-2__num_prbs-8": "VERIFIED_PASS",
+      "PAIR-mcs-2__num_rx_ant-1": "VERIFIED_PASS",
+      "PAIR-mcs-2__num_rx_ant-2": "VERIFIED_PASS",
+      "PAIR-mcs-4__dmrs_id-41": "VERIFIED_PASS",
+      "PAIR-mcs-4__dmrs_id-42": "VERIFIED_PASS",
+      "PAIR-mcs-4__num_prbs-1": "VERIFIED_PASS",
+      "PAIR-mcs-4__num_prbs-100": "VERIFIED_PASS",
+      "PAIR-mcs-4__num_prbs-273": "VERIFIED_PASS",
+      "PAIR-mcs-4__num_prbs-32": "VERIFIED_PASS",
+      "PAIR-mcs-4__num_prbs-8": "VERIFIED_PASS",
+      "PAIR-mcs-4__num_rx_ant-1": "VERIFIED_PASS",
+      "PAIR-mcs-4__num_rx_ant-2": "VERIFIED_PASS",
+      "PAIR-mcs-9__dmrs_id-41": "VERIFIED_PASS",
+      "PAIR-mcs-9__dmrs_id-42": "VERIFIED_PASS",
+      "PAIR-mcs-9__num_prbs-1": "VERIFIED_PASS",
+      "PAIR-mcs-9__num_prbs-100": "VERIFIED_PASS",
+      "PAIR-mcs-9__num_prbs-273": "VERIFIED_PASS",
+      "PAIR-mcs-9__num_prbs-32": "VERIFIED_PASS",
+      "PAIR-mcs-9__num_prbs-8": "VERIFIED_PASS",
+      "PAIR-mcs-9__num_rx_ant-1": "VERIFIED_PASS",
+      "PAIR-mcs-9__num_rx_ant-2": "VERIFIED_PASS",
+      "PAIR-num_prbs-100__dmrs_id-41": "VERIFIED_PASS",
+      "PAIR-num_prbs-100__dmrs_id-42": "VERIFIED_PASS",
+      "PAIR-num_prbs-100__num_rx_ant-1": "VERIFIED_PASS",
+      "PAIR-num_prbs-100__num_rx_ant-2": "VERIFIED_PASS",
+      "PAIR-num_prbs-1__dmrs_id-41": "VERIFIED_PASS",
+      "PAIR-num_prbs-1__dmrs_id-42": "VERIFIED_PASS",
+      "PAIR-num_prbs-1__num_rx_ant-1": "VERIFIED_PASS",
+      "PAIR-num_prbs-1__num_rx_ant-2": "VERIFIED_PASS",
+      "PAIR-num_prbs-273__dmrs_id-41": "VERIFIED_PASS",
+      "PAIR-num_prbs-273__dmrs_id-42": "VERIFIED_PASS",
+      "PAIR-num_prbs-273__num_rx_ant-1": "VERIFIED_PASS",
+      "PAIR-num_prbs-273__num_rx_ant-2": "VERIFIED_PASS",
+      "PAIR-num_prbs-32__dmrs_id-41": "VERIFIED_PASS",
+      "PAIR-num_prbs-32__dmrs_id-42": "VERIFIED_PASS",
+      "PAIR-num_prbs-32__num_rx_ant-1": "VERIFIED_PASS",
+      "PAIR-num_prbs-32__num_rx_ant-2": "VERIFIED_PASS",
+      "PAIR-num_prbs-8__dmrs_id-41": "VERIFIED_PASS",
+      "PAIR-num_prbs-8__dmrs_id-42": "VERIFIED_PASS",
+      "PAIR-num_prbs-8__num_rx_ant-1": "VERIFIED_PASS",
+      "PAIR-num_prbs-8__num_rx_ant-2": "VERIFIED_PASS",
+      "PRB-PARTITIONS-1": "VERIFIED_PASS",
+      "PRB-PARTITIONS-100": "VERIFIED_PASS",
+      "PRB-PARTITIONS-273": "VERIFIED_PASS",
+      "PRB-PARTITIONS-32": "VERIFIED_PASS",
+      "PRB-PARTITIONS-8": "VERIFIED_PASS",
+      "RULE-NINFO-3824-ABOVE": "VERIFIED_PASS",
+      "RULE-NINFO-3824-BELOW": "VERIFIED_PASS",
+      "RULE-TBS-LARGE-HIGH-INFO": "VERIFIED_PASS",
+      "RULE-TBS-LARGE-LOW-RATE": "VERIFIED_PASS",
+      "RULE-TBS-LARGE-NORMAL": "VERIFIED_PASS",
+      "RULE-TBS-QUANTIZATION": "VERIFIED_PASS",
+      "RULE-TBS-SMALL": "VERIFIED_PASS",
+      "RX-ANTENNAS-1": "VERIFIED_PASS",
+      "RX-ANTENNAS-2": "VERIFIED_PASS",
+      "TDL-PENDING": "PENDING_SPEC_REVIEW",
+      "TRIPLE-0-273-41": "VERIFIED_PASS",
+      "TRIPLE-0-273-42": "VERIFIED_PASS",
+      "TRIPLE-0-32-41": "VERIFIED_PASS",
+      "TRIPLE-0-32-42": "VERIFIED_PASS",
+      "TRIPLE-0-8-41": "VERIFIED_PASS",
+      "TRIPLE-0-8-42": "VERIFIED_PASS",
+      "TRIPLE-4-273-41": "VERIFIED_PASS",
+      "TRIPLE-4-273-42": "VERIFIED_PASS",
+      "TRIPLE-4-32-41": "VERIFIED_PASS",
+      "TRIPLE-4-32-42": "VERIFIED_PASS",
+      "TRIPLE-4-8-41": "VERIFIED_PASS",
+      "TRIPLE-4-8-42": "VERIFIED_PASS",
+      "TRIPLE-9-273-41": "VERIFIED_PASS",
+      "TRIPLE-9-273-42": "VERIFIED_PASS",
+      "TRIPLE-9-32-41": "VERIFIED_PASS",
+      "TRIPLE-9-32-42": "VERIFIED_PASS",
+      "TRIPLE-9-8-41": "VERIFIED_PASS",
+      "TRIPLE-9-8-42": "VERIFIED_PASS",
+      "ULSCH-TB-RECOVERY": "VERIFIED_PASS"
+    },
+    "source": "reports/coverage_v2/v22-20261127/coverage_snapshot_after.json"
+  },
+  "runs": [
+    {
+      "run_id": "v242-noise-20261128",
+      "scenario": "noise",
+      "status": "COMPLETED",
+      "verdicts": {
+        "change_qualification": "NOT_ASSESSED",
+        "current": "WARN",
+        "differential": "INCONCLUSIVE"
+      },
+      "actual_gpu_cases": 13,
+      "adaptive_stop": "STOP_NO_NEW_RISK",
+      "ai_mode": "replay",
+      "pending_candidates": [
+        "REG-NOISE-INJECTION"
+      ]
+    },
+    {
+      "run_id": "v242-bg-20261128",
+      "scenario": "bg",
+      "status": "COMPLETED",
+      "verdicts": {
+        "change_qualification": "NOT_ASSESSED",
+        "current": "WARN",
+        "differential": "NO_BASELINE"
+      },
+      "actual_gpu_cases": 6,
+      "adaptive_stop": "STOP_NO_NEW_RISK",
+      "ai_mode": "deterministic",
+      "pending_candidates": [
+        "BG-R067-BOUNDARY",
+        "BG-R067-DECODER",
+        "REG-BG-COMPONENT",
+        "REG-NOISE-INJECTION"
+      ]
+    },
+    {
+      "run_id": "v242-harness-20261128",
+      "scenario": "harness",
+      "status": "COMPLETED",
+      "verdicts": {
+        "change_qualification": "SCENARIO_VALIDATED",
+        "current": "PASS",
+        "differential": "NO_BASELINE"
+      },
+      "actual_gpu_cases": 0,
+      "adaptive_stop": "STOP_NO_NEW_RISK",
+      "ai_mode": "deterministic",
+      "pending_candidates": [
+        "REG-HARNESS-CANDIDATE-ID"
+      ]
+    },
+    {
+      "run_id": "v242-replay-smoke-20261128",
+      "scenario": "DATA_MISSING",
+      "status": "COMPLETED",
+      "verdicts": {
+        "change_qualification": "NOT_ASSESSED",
+        "current": "PASS",
+        "differential": "NO_BASELINE"
+      },
+      "actual_gpu_cases": 1,
+      "adaptive_stop": "DATA_MISSING",
+      "ai_mode": "replay",
+      "pending_candidates": []
+    }
+  ],
+  "cases": [
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "GOLD-QPSK",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "P01-GOLDEN",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "P02-CONSISTENCY",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "P03-SMOKE-HIGH",
+      "status": "WARN",
+      "original_status": "INCONCLUSIVE",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": false
+    },
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "P04-DMRS",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "P05-NOISE-FAULT",
+      "status": "PASS",
+      "original_status": "EXPECTED_DETECTION",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "GOLD-QPSK",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "P01-GOLDEN",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "P02-CONSISTENCY",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "P03-SMOKE-HIGH",
+      "status": "WARN",
+      "original_status": "INCONCLUSIVE",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": false
+    },
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "P04-DMRS",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "P05-NOISE-FAULT",
+      "status": "PASS",
+      "original_status": "EXPECTED_DETECTION",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-noise-20261128",
+      "case_id": "P04-SISO",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-bg-20261128",
+      "case_id": "BG-A3824",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-bg-20261128",
+      "case_id": "GOLD-QPSK",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-bg-20261128",
+      "case_id": "RV-BG2-REPEAT",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-bg-20261128",
+      "case_id": "SEG-BG2-FOUR",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-bg-20261128",
+      "case_id": "BG-COMPONENT",
+      "status": "KNOWN_COMPONENT_DISCREPANCY",
+      "original_status": null,
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-bg-20261128",
+      "case_id": "BG-DECODER",
+      "status": "PASS",
+      "original_status": null,
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-harness-20261128",
+      "case_id": "HOST-BINDING",
+      "status": "PASS",
+      "original_status": null,
+      "source": "HOST",
+      "gpu_executed": false,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    },
+    {
+      "source_run_id": "v242-replay-smoke-20261128",
+      "case_id": "P04-SISO",
+      "status": "PASS",
+      "original_status": "PASS",
+      "source": "REAL_GPU",
+      "gpu_executed": true,
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "performance_qualified": null
+    }
+  ],
+  "historical_v242": {
+    "conclusion": "PARTIAL",
+    "host_pytest": {
+      "passed": 238,
+      "failed": 0,
+      "skipped": 0
+    },
+    "gpu_pytest": {
+      "passed": 66,
+      "failed": 0,
+      "skipped": 0
+    },
+    "gpu_cases": 20,
+    "case_counts": {
+      "PASS": 15,
+      "INCONCLUSIVE": 2,
+      "EXPECTED_DETECTION": 2,
+      "KNOWN_COMPONENT_DISCREPANCY": 1
+    }
+  },
+  "adaptive": {
+    "rounds": [
+      {
+        "round": 1,
+        "trigger_sources": [
+          "SYNTHETIC_TRIGGER"
+        ],
+        "selected_cases": [
+          "P04-SISO"
+        ]
+      }
+    ],
+    "stop_reason": "STOP_NO_NEW_RISK"
+  },
+  "ai": [
+    {
+      "stage": "V2.2",
+      "mode": "LIVE",
+      "calls": 2,
+      "tokens": 14887
+    },
+    {
+      "stage": "V2.3",
+      "mode": "LIVE",
+      "status": "VERIFIED",
+      "calls": 2,
+      "tokens": 3785
+    },
+    {
+      "stage": "V2.4.1",
+      "mode": "LIVE",
+      "calls": 1,
+      "tokens": 2180
+    },
+    {
+      "stage": "V2.4.2",
+      "mode": "LIVE",
+      "calls": 0,
+      "status": "LIVE_NOT_VERIFIED"
+    }
+  ],
+  "fresh_baseline": {
+    "a": {
+      "run_id": "v243-final-b3",
+      "status": "CURRENT_BASELINE_QUALIFIED",
+      "source_sha256": "6d2ec613914db60c30d0a648834657dc53043e3b8235f2b5ccb2de32218d4f43",
+      "evidence_policy_sha256": "9423f4b2424eeccf9ec47727c6a438c6537330480a5c148cd533dbfde7ec6f5b",
+      "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+      "plan_sha256": "0b191e6283dcb4eea3c36a32b23b38b95952a3367bccd606afa5ee19db257dcf"
+    },
+    "b": {
+      "run_id": "v243-final-b4",
+      "status": "CURRENT_BASELINE_QUALIFIED",
+      "source_sha256": "6d2ec613914db60c30d0a648834657dc53043e3b8235f2b5ccb2de32218d4f43",
+      "evidence_policy_sha256": "9423f4b2424eeccf9ec47727c6a438c6537330480a5c148cd533dbfde7ec6f5b",
+      "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+      "plan_sha256": "0b191e6283dcb4eea3c36a32b23b38b95952a3367bccd606afa5ee19db257dcf"
+    },
+    "comparison_at_execution": "COMPARABLE_EXACT",
+    "current_evaluator": "COMPARABLE_EXACT"
+  },
+  "limitations": [
+    "Historical coverage describes the declared PUSCH domain, not NR conformance.",
+    "BG-R067 is a known component discrepancy; scheduled TB impact unresolved.",
+    "Controlled noise injection is not a confirmed SDK defect; BLER evidence is INCONCLUSIVE.",
+    "Historical V2.4.2 remains PARTIAL. TDL/CDL are pending."
+  ],
+  "source_mapping": {
+    "coverage": {
+      "path": "reports/coverage_v2/v22-20261127/coverage_snapshot_after.json",
+      "sha256": "9bbebaebcedcf4489be896cc00e35e34fcdbaf10ae7e1fc24fb45574916860ee",
+      "state": "RECORDED"
+    },
+    "v22": {
+      "path": "reports/coverage_v2/v22-20261127/workflow_summary.json",
+      "sha256": "19cf5da781e9f6f571025c6a7a0c4c7bcb2e4c1aa0efbd2a32fb1900561c6477",
+      "state": "RECORDED"
+    },
+    "v23": {
+      "path": "reports/investigation/v23-20261127/workflow_summary.json",
+      "sha256": "4b3040a9980c6548c997ffc29e181d6173d07e47fa1b2c34b55a71321e22f7db",
+      "state": "RECORDED"
+    },
+    "v23_call1": {
+      "path": "reports/investigation/v23-20261127/ai_live_attempt_01.json",
+      "sha256": "606144550c0b98b8f6fc89e421a445017e241836fdd6d2b6a0dcc727720a3851",
+      "state": "RECORDED"
+    },
+    "v23_call2": {
+      "path": "reports/investigation/v23-20261127/ai_live_attempt_02.json",
+      "sha256": "9e3a5b1b46ea32796b28d662804b3b72987227d41b9bc5da1b8517af4626c682",
+      "state": "RECORDED"
+    },
+    "v241_live": {
+      "path": "reports/regression_v2/v241-live-20261128-r1/ai_response.json",
+      "sha256": "27a16e25c72414e1a165a10decab664ed8255b3631207eeceb8ef03251c95712",
+      "state": "RECORDED"
+    },
+    "v242": {
+      "path": "reports/regression_v2/v242-acceptance-20261128/workflow_summary.json",
+      "sha256": "ac8cf4e1dc9eda37562518459a909ef67d684fc2272800248bc80069ddb5f184",
+      "state": "RECORDED"
+    },
+    "v242_noise": {
+      "path": "reports/regression_v2/v242-noise-20261128/workflow_summary.json",
+      "sha256": "1157be5b471217111c7845fa20ba0c2e64e99d62a7d50a43cff8936b5e8560b6",
+      "state": "RECORDED"
+    },
+    "v242_bg": {
+      "path": "reports/regression_v2/v242-bg-20261128/workflow_summary.json",
+      "sha256": "25d2814c68b02cbc8db1a8a58c04ca405d23d20203bab2a3c3fac8355fc35026",
+      "state": "RECORDED"
+    },
+    "v242_harness": {
+      "path": "reports/regression_v2/v242-harness-20261128/workflow_summary.json",
+      "sha256": "27d0a14dddcc18a89ed5eec399eff987bfb25a0edfb0e0ad9c2ffbaead5f7a20",
+      "state": "RECORDED"
+    },
+    "adaptive": {
+      "path": "reports/regression_v2/v242-noise-20261128/adaptive_rounds.json",
+      "sha256": "a6f9cf7e7b42bcfc504eae3ea9757a385800c9271c1f06937e0fa4ef03c6a669",
+      "state": "RECORDED"
+    },
+    "cases": {
+      "path": "reports/regression_v2/v242-acceptance-20261128/case_execution_results.json",
+      "sha256": "abd6d1e5b5e3e684db7135a6e8d68224dffb2b0fd142eecf8a0b86c582470211",
+      "state": "RECORDED"
+    },
+    "baseline_a": {
+      "path": "reports/regression_v2/v243-final-b3/baseline_qualification.json",
+      "sha256": "1a13460a9a9b1f43ac3dbaf6a48e0e63fdb076a467e6ef3efce10d215742c16d",
+      "state": "RECORDED"
+    },
+    "baseline_b": {
+      "path": "reports/regression_v2/v243-final-b4/baseline_qualification.json",
+      "sha256": "00b2adb334ce6c99f911796c3ceff3e251284ea6788f941720f91a711197d533",
+      "state": "RECORDED"
+    },
+    "comparison": {
+      "path": "reports/regression_v2/v243-release-comparison.json",
+      "sha256": "8c3736bc53cc2e5848e7db49c029cf9e7d2e6e210143c920e9cdc6a7f4e08437",
+      "state": "RECORDED"
+    },
+    "current_comparison": {
+      "path": "reports/regression_v2/v243-current-comparison.json",
+      "sha256": "8c3736bc53cc2e5848e7db49c029cf9e7d2e6e210143c920e9cdc6a7f4e08437",
+      "state": "RECORDED"
+    }
+  },
+  "distribution": {
+    "execution_source": "REPLAY",
+    "policy": "NRQA-PUBLIC-RELEASE-V1"
+  }
+}

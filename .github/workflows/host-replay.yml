@@ -1,0 +1,14 @@
+name: Host Replay
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install -r requirements-dashboard.txt -r environment/requirements-stage3.txt
+      - run: PYTHONPATH=src python -m pytest -q -p no:cacheprovider -m 'not historical_evidence' tests/ai tests/coverage_v2 tests/investigation tests/regression_v2 tests/dashboard/test_public_filters.py tests/dashboard/test_release_portable.py tests/dashboard/test_app.py

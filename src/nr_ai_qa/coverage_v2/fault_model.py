@@ -1,0 +1,28 @@
+"""Declared fault and contract-rejection targets; not a claim about SDK bugs."""
+
+FAULT_MODELS = (
+    {"fault_model_id": "F01-DMRS-MISMATCH", "test_type": "dmrs_fault",
+     "injection_location": "receiver-side PuschConfig.dmrs_scrm_id",
+     "clean_control": "same generated IQ and nominal RX DMRS id; clean payload/CRC must pass",
+     "observed_signal": ["payload_difference", "crc_changed"],
+     "required_detector": "paired payload/CRC difference on at least 3 samples and 75% of pairs",
+     "sample_count": 8, "category": "INJECTED_DEFECT"},
+    {"fault_model_id": "F02-NOISE-VARIANCE-BIAS", "test_type": "noise_fault",
+     "injection_location": "Separable receiver equalizer noise_var_pre_eq input",
+     "clean_control": "same generated IQ, clean receiver repeat as numerical-noise baseline",
+     "observed_signal": ["llr_difference", "clean_repeat_llr_difference", "measured_noise_delta_db"],
+     "required_detector": "measured injection plus LLR delta above repeated-clean tolerance",
+     "sample_count": 8, "category": "INJECTED_DEFECT"},
+    {"fault_model_id": "F03-INVALID-TBS", "test_type": "config_contract",
+     "injection_location": "PuschCase TBS validator before GPU call",
+     "clean_control": "valid TBS for same MCS/PRB is accepted by independent profile validator",
+     "observed_signal": ["invalid_input_status", "gpu_execution_started"],
+     "required_detector": "invalid allocation rejected with CONFIGURATION_ERROR before GPU",
+     "sample_count": 1, "category": "SDK_INTERFACE_CONTRACT"},
+    {"fault_model_id": "F04-INVALID-IQ-SHAPE", "test_type": "iq_contract",
+     "injection_location": "QA adapter IQ shape contract before receiver call",
+     "clean_control": "valid complex64 shape accepted by adapter contract",
+     "observed_signal": ["invalid_input_status", "gpu_execution_started"],
+     "required_detector": "invalid IQ shape rejected before GPU receiver computation",
+     "sample_count": 1, "category": "SDK_INTERFACE_CONTRACT"},
+)

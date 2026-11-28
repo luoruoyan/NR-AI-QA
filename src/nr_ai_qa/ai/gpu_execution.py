@@ -59,7 +59,7 @@ class GpuExecutor:
         expected = {cid: validate_case(profiles[cid]).model_dump(mode="json") for cid in case_ids}
         return self._run(arguments, directory, case_ids, deadline, expected_cases=expected)
 
-    def _run(self, arguments, directory, case_ids, deadline, expected_cases):
+    def _run(self, arguments, directory, case_ids, deadline, expected_cases, journal_context=None):
         started = time.monotonic()
         output = self._relative(directory)
         command = ["scripts/run_qa_container.sh", "-m", "nr_ai_qa.cli", *arguments, "--out", output]
@@ -67,6 +67,8 @@ class GpuExecutor:
         log, cidfile = directory / "container.log", directory / "container.cid"
         env = {name: os.environ[name] for name in ("PATH", "HOME", "LANG", "LC_ALL") if name in os.environ}
         env["NRQA_CONTAINER_CIDFILE"] = str(cidfile)
+        if "--runtime-inventory" in arguments:
+            env["NRQA_TRACE_NATIVE_LIBS"] = "1"
         ran = {"argv": command, "log": self._relative(log), "returncode": None}
         timeout = max(0, deadline - time.monotonic())
         try:
@@ -88,6 +90,24 @@ class GpuExecutor:
                     "records": [], "commands": [ran]}
 
         ran["wall_seconds"] = round(time.monotonic() - started, 6)
+        if "--runtime-inventory" in arguments:
+            try:
+                from nr_ai_qa.regression_v2.runtime_inventory import parse_native_trace
+                runtime = json.loads((directory / "runtime_loaded.json").read_text(encoding="utf-8"))
+                if runtime.get("native_trace_requested") is not True:raise ValueError("Native trace was not enabled")
+                trace = parse_native_trace(log.read_text(encoding="utf-8"), runtime.get("process_id"))
+                with (directory / "runtime_trace.json").open("x", encoding="utf-8") as stream:
+                    stream.write(json.dumps(trace, indent=2) + "\n")
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                return {"status": "ENVIRONMENT_ERROR", "reason": f"Native trace collection failed ({type(exc).__name__})",
+                        "records": [], "commands": [ran]}
+        if journal_context is not None:
+            try:
+                from nr_ai_qa.regression_v2.exit_journal import write_exit_journal
+                write_exit_journal(directory, journal_context, ran, expected_cases)
+            except (OSError, ValueError, TypeError) as exc:
+                return {"status": "ENVIRONMENT_ERROR", "reason": f"Exit journal failed ({type(exc).__name__})",
+                        "records": [], "commands": [ran]}
         try:
             rows = json.loads((directory / "results.json").read_text(encoding="utf-8"))
             if [r["case_id"] for r in rows] != case_ids:

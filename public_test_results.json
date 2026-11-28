@@ -1,0 +1,14 @@
+{
+  "policy": "NRQA-PUBLIC-RELEASE-V1",
+  "scope": "clean /tmp public copy with separately installed public dependencies",
+  "passed": 207,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "deselected_historical_evidence": 41,
+  "not_applicable": [
+    "optional research GPU diagnostic absent; no claim of execution",
+    "private historical GPU integration without its evidence"
+  ],
+  "command": "PYTHONPATH=/tmp/nrqa-v243-public-deps:src python3 -m pytest -q -p no:cacheprovider -m 'not historical_evidence' tests/ai tests/coverage_v2 tests/investigation tests/regression_v2 tests/dashboard/test_public_filters.py tests/dashboard/test_release_portable.py tests/dashboard/test_app.py"
+}

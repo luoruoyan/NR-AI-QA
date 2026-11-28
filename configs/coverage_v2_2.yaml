@@ -1,0 +1,14 @@
+model_path: specs/coverage_models/pusch_v2_1.yaml
+baseline_run: v211-harden-20261127
+weights:
+  requalification: 8.0
+  pairwise: 5.0
+  three_way: 5.0
+  other: 1.0
+  gpu_second_cost: 0.05
+budget:
+  max_rounds: 4
+  max_cases_per_round: 6
+  max_total_cases: 20
+  max_llm_calls: 3
+  max_gpu_seconds: 600

@@ -126,3 +126,19 @@ Results cover selected component and link-simulation profiles. The project does 
 - [NVIDIA PUSCH link simulation example](https://docs.nvidia.com/aerial/cuda-accelerated-ran/latest/content/notebooks/example_pusch_simulation.html)
 - [Alibaba Cloud Model Studio structured outputs](https://help.aliyun.com/zh/model-studio/qwen-structured-output)
 - [Licence review](docs/license_review.md) · [GitHub release audit](docs/github_release_audit.md)
+
+
+### V2.4.3 scoped public distribution
+
+The offline V2 evidence view covers recorded coverage, AI workflows, investigations, adaptive regression and separate quality gates. Its snapshot is historical **REPLAY**, never a new GPU run. The prior V2.4.2 conclusion remains PARTIAL. Coverage is limited to the declared PUSCH domain and is not complete 3GPP conformance.
+
+The controlled server H20 baselines `v243-final-b3` and `v243-final-b4` were qualified and compared COMPARABLE_EXACT / COMPARABLE_PASS under the same source and SDK. This is a same-version check, not proof of a product fix. Public source differs from the GPU-qualified server source; see the [source comparison](docs/v2_4_3_source_comparison.md). Public portable results are recorded in [public_test_results.json](public_test_results.json); private historical integration tests are explicitly excluded, not counted as passed.
+
+The public distribution excludes raw historical reports, IQ/NPZ, NVIDIA SDK code, and an optional research diagnostic containing standards table material. Invoking that unavailable diagnostic reports `DIAGNOSTIC_UNAVAILABLE`. BG scheduled-path impact remains unknown; controlled noise BLER impact remains inconclusive; TDL/CDL are outside scope. No product repair has been verified. See the [public release policy](docs/v2_4_3_public_release_policy.md) and [roadmap](ROADMAP.md).
+
+```bash
+python -m pip install -r requirements-dashboard.txt -r environment/requirements-stage3.txt
+PYTHONPATH=src python -m streamlit run src/nr_ai_qa/dashboard/app.py --server.address 127.0.0.1
+```
+
+![Offline V2 Test Explorer](docs/screenshots/v243-explorer.png)

@@ -1,0 +1,12 @@
+{
+  "policy": "NRQA-PUBLIC-RELEASE-V1",
+  "scan_scope": "changed/untracked candidate only; selected patterns; not a comprehensive security or legal guarantee",
+  "candidate_files": 158,
+  "findings": [],
+  "large_files": [],
+  "unexpected_binaries": [],
+  "broken_local_links": [],
+  "license": "NO_ROOT_LICENSE_DECLARED",
+  "restricted_bg": "EXCLUDED_MANUAL_RIGHTS_REVIEW_REQUIRED",
+  "sdk_iq_npz_private_reports": "EXCLUDED"
+}

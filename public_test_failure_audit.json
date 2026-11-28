@@ -1,0 +1,516 @@
+{
+  "policy": "NRQA-PUBLIC-RELEASE-V1",
+  "before": {
+    "failed": 27,
+    "errors": 12
+  },
+  "entries": [
+    {
+      "test_node_id": "tests/ai/test_coverage.py::test_verified_coverage_has_bounded_denominators_and_gap",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_coverage.py::test_model_cannot_invent_coverage_or_requirements",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_coverage.py::test_unexecuted_candidate_does_not_fill_the_scenario_gap",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_defect_analysis.py::test_model_cannot_escalate_or_invent_a_clause[ldpc-FAULT-RM-FLIP-CONTROLLED_INJECTION-failure_category-SDK_BUG]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_defect_analysis.py::test_model_cannot_escalate_or_invent_a_clause[ldpc-BG-R067-POTENTIAL_SDK_DEFECT-confirmed-True]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_defect_analysis.py::test_model_cannot_escalate_or_invent_a_clause[pusch-P03-SMOKE-LOW-STATISTICAL_UNCERTAINTY-failure_category-SDK_BUG]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_defect_analysis.py::test_model_cannot_escalate_or_invent_a_clause[pusch-P05-NOISE-FAULT-CONTROLLED_INJECTION-hypothesis_ids-claim3]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_defect_analysis.py::test_model_cannot_escalate_or_invent_a_clause[pusch-P05-DMRS-FAULT-CONTROLLED_INJECTION-clause-38.212 \\xa7999]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_defect_analysis.py::test_known_evidence_retains_distinct_native_outcomes",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_generation.py::test_generation_repairs_at_most_twice_and_does_not_fallback",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_generation.py::test_live_transport_requests_strict_schema_and_records_safe_telemetry",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "TEST_FIXTURE_DEFECT",
+      "resolution": "Use public configuration instead of constructing the historical evidence registry",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_generation.py::test_live_token_budget_is_checked_before_network",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "TEST_FIXTURE_DEFECT",
+      "resolution": "Use public configuration instead of constructing the historical evidence registry",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_generation.py::test_bailian_flash_uses_nonthinking_strict_output[dashscope.aliyuncs.com]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "TEST_FIXTURE_DEFECT",
+      "resolution": "Use public configuration instead of constructing the historical evidence registry",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_generation.py::test_bailian_flash_uses_nonthinking_strict_output[dashscope-intl.aliyuncs.com]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "TEST_FIXTURE_DEFECT",
+      "resolution": "Use public configuration instead of constructing the historical evidence registry",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_generation.py::test_bailian_flash_uses_nonthinking_strict_output[workspace-test.cn-beijing.maas.aliyuncs.com]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "TEST_FIXTURE_DEFECT",
+      "resolution": "Use public configuration instead of constructing the historical evidence registry",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_generation.py::test_dashscope_key_is_scoped_to_the_official_compatible_endpoint",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "TEST_FIXTURE_DEFECT",
+      "resolution": "Use public configuration instead of constructing the historical evidence registry",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_generation.py::test_live_model_sets_requirement_ids_once_and_keeps_parent_constraints",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_regression.py::test_regression_prioritizes_known_case_and_golden",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_regression.py::test_noise_regression_and_unknown_id",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_regression.py::test_mandatory_budget_shortfall_blocks",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_regression.py::test_pusch_configuration_selects_matching_receiver_and_parameter_checks",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_regression.py::test_host_only_contract_is_not_reported_as_gpu_regression",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_risk_analysis.py::test_risk_order_is_explainable_and_does_not_count_faults_as_bugs",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_validation.py::test_invalid_and_oracle_override_are_rejected[rv-4-INVALID_CASE]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_validation.py::test_invalid_and_oracle_override_are_rejected[expected_behavior-measure-INVALID_CASE]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_validation.py::test_invalid_and_oracle_override_are_rejected[oracle-value2-INVALID_CASE]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_validation.py::test_invalid_and_oracle_override_are_rejected[requirement_ids-value3-INVALID_CASE]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_validation.py::test_invalid_and_oracle_override_are_rejected[shell-not_a_case_parameter-INVALID_CASE]",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_validation.py::test_semantic_duplicates_not_evaded_by_id_or_tags",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_validation.py::test_pusch_budget_rejects_valid_but_large_case",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_workflow.py::test_replay_workflow_is_repeatable_without_credentials",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/ai/test_workflow.py::test_invalid_generation_stops_before_any_execution",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/ldpc/results.json",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "qa/coverage_registry.py:_load_evidence",
+        "required_relative_resource": "reports/ldpc/results.json"
+      }
+    },
+    {
+      "test_node_id": "tests/coverage_v2/test_v22_planner.py::test_gaps_requalified_and_independent_predicate_coverage",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "coverage_v2/gap_planner.py:load_baseline",
+        "required_relative_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt"
+      }
+    },
+    {
+      "test_node_id": "tests/coverage_v2/test_v22_planner.py::test_mock_candidates_validate_and_duplicate_is_rejected",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "coverage_v2/gap_planner.py:load_baseline",
+        "required_relative_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt"
+      }
+    },
+    {
+      "test_node_id": "tests/coverage_v2/test_v22_planner.py::test_unknown_candidate_and_requirement_are_rejected",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "coverage_v2/gap_planner.py:load_baseline",
+        "required_relative_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt"
+      }
+    },
+    {
+      "test_node_id": "tests/coverage_v2/test_v22_planner.py::test_model_and_oracle_tampering_rejected",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "coverage_v2/gap_planner.py:load_baseline",
+        "required_relative_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt"
+      }
+    },
+    {
+      "test_node_id": "tests/coverage_v2/test_v22_planner.py::test_candidate_cannot_expand_domain_or_change_oracle",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "coverage_v2/gap_planner.py:load_baseline",
+        "required_relative_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt"
+      }
+    },
+    {
+      "test_node_id": "tests/coverage_v2/test_v22_planner.py::test_replay_uses_recorded_response_without_live_transport",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "coverage_v2/gap_planner.py:load_baseline",
+        "required_relative_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt"
+      }
+    },
+    {
+      "test_node_id": "tests/investigation/test_investigation.py::test_historical_classification_requires_observed_injection",
+      "exception_type": "FileNotFoundError",
+      "required_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt",
+      "classification": "MISSING_PRIVATE_EVIDENCE",
+      "resolution": "Mark historical_evidence; run only with the corresponding private evidence",
+      "evidence": {
+        "capture": "original 27-failure/12-error pytest JUnit execution",
+        "exception": "FileNotFoundError",
+        "stack_site": "coverage_v2/gap_planner.py:load_baseline",
+        "required_relative_resource": "reports/coverage_v2/v211-harden-20261127/model_sha256.txt"
+      }
+    }
+  ]
+}
